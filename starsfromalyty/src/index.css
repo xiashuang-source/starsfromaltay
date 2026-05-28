@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-sky-dark: #05070a;
+  --color-gold: #d4af37;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap');
+
+body {
+  @apply bg-sky-dark text-slate-200 font-sans antialiased;
+  background: radial-gradient(circle at 50% 50%, #0a0f1a 0%, #05070a 100%);
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+.serif {
+  @apply font-serif;
+}
+
+/* Star animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.star {
+  @apply absolute rounded-full bg-white;
+  animation: twinkle var(--duration) ease-in-out infinite;
+}
